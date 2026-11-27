@@ -1,0 +1,17 @@
+---
+- name: workshop banner
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    workshop_message: "change student 06052007"
+
+  tasks:
+    - name: banner file
+      ansible.builtin.copy:
+        content: "{{ workshop_message }}\n"
+        dest: /data/banner.txt
+        mode: "0644"
+        owner: "10001"
+        group: "10001"
